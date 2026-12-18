@@ -1,0 +1,450 @@
+{
+ "questoes": [
+  {
+   "numero": 1,
+   "enunciado": "De acordo com a Lei nº 14.133/2021, a modalidade de licitação obrigatória para a aquisição de bens e serviços comuns é o",
+   "alternativas": [
+    {
+     "letra": "A",
+     "texto": "concurso."
+    },
+    {
+     "letra": "B",
+     "texto": "leilão."
+    },
+    {
+     "letra": "C",
+     "texto": "pregão."
+    },
+    {
+     "letra": "D",
+     "texto": "diálogo competitivo."
+    },
+    {
+     "letra": "E",
+     "texto": "convite."
+    }
+   ],
+   "gabarito": "C",
+   "anulada": false,
+   "disciplina": "Conhecimentos Específicos",
+   "assunto": "Lei nº 14.133/2021: princípios e modalidades de licitação",
+   "tipo": "multipla",
+   "id": "banca-exemplo-2024-prefeitura-exemplo-analista-q1",
+   "prova_id": "banca-exemplo-2024-prefeitura-exemplo-analista",
+   "banca": "Banca Exemplo",
+   "orgao": "Prefeitura Exemplo",
+   "cargo": "Analista",
+   "ano": 2024
+  },
+  {
+   "numero": 2,
+   "enunciado": "Na Lei nº 14.133/2021, a contratação direta sem licitação quando houver inviabilidade de competição é chamada de",
+   "alternativas": [
+    {
+     "letra": "A",
+     "texto": "dispensa de licitação."
+    },
+    {
+     "letra": "B",
+     "texto": "inexigibilidade de licitação."
+    },
+    {
+     "letra": "C",
+     "texto": "licitação deserta."
+    },
+    {
+     "letra": "D",
+     "texto": "adesão à ata."
+    },
+    {
+     "letra": "E",
+     "texto": "credenciamento obrigatório."
+    }
+   ],
+   "gabarito": "B",
+   "anulada": false,
+   "disciplina": "Conhecimentos Específicos",
+   "assunto": "Contratação direta: dispensa e inexigibilidade de licitação",
+   "tipo": "multipla",
+   "id": "banca-exemplo-2024-prefeitura-exemplo-analista-q2",
+   "prova_id": "banca-exemplo-2024-prefeitura-exemplo-analista",
+   "banca": "Banca Exemplo",
+   "orgao": "Prefeitura Exemplo",
+   "cargo": "Analista",
+   "ano": 2024
+  },
+  {
+   "numero": 3,
+   "enunciado": "O instrumento que registra preços para contratações futuras, sem obrigar a Administração a contratar, é a",
+   "alternativas": [
+    {
+     "letra": "A",
+     "texto": "ata de registro de preços."
+    },
+    {
+     "letra": "B",
+     "texto": "ordem de serviço."
+    },
+    {
+     "letra": "C",
+     "texto": "nota de empenho."
+    },
+    {
+     "letra": "D",
+     "texto": "garantia contratual."
+    },
+    {
+     "letra": "E",
+     "texto": "matriz de riscos."
+    }
+   ],
+   "gabarito": "A",
+   "anulada": false,
+   "disciplina": "Conhecimentos Específicos",
+   "assunto": "Sistema de registro de preços e ata de registro de preços",
+   "tipo": "multipla",
+   "id": "banca-exemplo-2024-prefeitura-exemplo-analista-q3",
+   "prova_id": "banca-exemplo-2024-prefeitura-exemplo-analista",
+   "banca": "Banca Exemplo",
+   "orgao": "Prefeitura Exemplo",
+   "cargo": "Analista",
+   "ano": 2024
+  },
+  {
+   "numero": 4,
+   "enunciado": "No pregão eletrônico, a fase em que os licitantes oferecem lances sucessivos e decrescentes é a fase de",
+   "alternativas": [
+    {
+     "letra": "A",
+     "texto": "habilitação."
+    },
+    {
+     "letra": "B",
+     "texto": "lances."
+    },
+    {
+     "letra": "C",
+     "texto": "homologação."
+    },
+    {
+     "letra": "D",
+     "texto": "planejamento."
+    },
+    {
+     "letra": "E",
+     "texto": "recurso."
+    }
+   ],
+   "gabarito": "B",
+   "anulada": false,
+   "disciplina": "Conhecimentos Específicos",
+   "assunto": "Pregão eletrônico: fases, lances e critérios de julgamento",
+   "tipo": "multipla",
+   "id": "banca-exemplo-2024-prefeitura-exemplo-analista-q4",
+   "prova_id": "banca-exemplo-2024-prefeitura-exemplo-analista",
+   "banca": "Banca Exemplo",
+   "orgao": "Prefeitura Exemplo",
+   "cargo": "Analista",
+   "ano": 2024
+  },
+  {
+   "numero": 5,
+   "enunciado": "A fotossíntese ocorre principalmente em qual organela das células vegetais?",
+   "alternativas": [
+    {
+     "letra": "A",
+     "texto": "Mitocôndria."
+    },
+    {
+     "letra": "B",
+     "texto": "Ribossomo."
+    },
+    {
+     "letra": "C",
+     "texto": "Cloroplasto."
+    },
+    {
+     "letra": "D",
+     "texto": "Lisossomo."
+    },
+    {
+     "letra": "E",
+     "texto": "Complexo golgiense."
+    }
+   ],
+   "gabarito": "C",
+   "anulada": false,
+   "disciplina": "Ciências",
+   "assunto": "Citologia: célula, organelas e membrana plasmática",
+   "tipo": "multipla",
+   "id": "banca-exemplo-2024-prefeitura-exemplo-analista-q5",
+   "prova_id": "banca-exemplo-2024-prefeitura-exemplo-analista",
+   "banca": "Banca Exemplo",
+   "orgao": "Prefeitura Exemplo",
+   "cargo": "Analista",
+   "ano": 2024
+  },
+  {
+   "numero": 6,
+   "enunciado": "Na tabela periódica, os elementos de uma mesma família (grupo) apresentam",
+   "alternativas": [
+    {
+     "letra": "A",
+     "texto": "o mesmo número de massa."
+    },
+    {
+     "letra": "B",
+     "texto": "propriedades químicas semelhantes."
+    },
+    {
+     "letra": "C",
+     "texto": "o mesmo número de nêutrons."
+    },
+    {
+     "letra": "D",
+     "texto": "o mesmo número de camadas eletrônicas."
+    },
+    {
+     "letra": "E",
+     "texto": "a mesma densidade."
+    }
+   ],
+   "gabarito": "B",
+   "anulada": false,
+   "disciplina": "Ciências",
+   "assunto": "Tabela periódica: grupos, famílias e propriedades dos elementos",
+   "tipo": "multipla",
+   "id": "banca-exemplo-2024-prefeitura-exemplo-analista-q6",
+   "prova_id": "banca-exemplo-2024-prefeitura-exemplo-analista",
+   "banca": "Banca Exemplo",
+   "orgao": "Prefeitura Exemplo",
+   "cargo": "Analista",
+   "ano": 2024
+  },
+  {
+   "numero": 1,
+   "enunciado": "Segundo a Lei nº 14.133/2021, é hipótese de dispensa de licitação:",
+   "alternativas": [
+    {
+     "letra": "A",
+     "texto": "contratação de artista consagrado pela crítica."
+    },
+    {
+     "letra": "B",
+     "texto": "contratação de valor inferior ao limite fixado em lei."
+    },
+    {
+     "letra": "C",
+     "texto": "aquisição de produto de fornecedor exclusivo."
+    },
+    {
+     "letra": "D",
+     "texto": "contratação de serviço técnico de natureza singular."
+    }
+   ],
+   "gabarito": "B",
+   "anulada": false,
+   "disciplina": "Conhecimentos Específicos",
+   "assunto": "Lei nº 14.133/2021: princípios e modalidades de licitação",
+   "tipo": "multipla",
+   "id": "outra-banca-2021-camara-exemplo-analista-q1",
+   "prova_id": "outra-banca-2021-camara-exemplo-analista",
+   "banca": "Outra Banca",
+   "orgao": "Câmara Exemplo",
+   "cargo": "Analista",
+   "ano": 2021
+  },
+  {
+   "numero": 2,
+   "enunciado": "O pregão é a modalidade de licitação que tem como critério de julgamento",
+   "alternativas": [
+    {
+     "letra": "A",
+     "texto": "apenas a técnica."
+    },
+    {
+     "letra": "B",
+     "texto": "o menor preço ou o maior desconto."
+    },
+    {
+     "letra": "C",
+     "texto": "o maior lance."
+    },
+    {
+     "letra": "D",
+     "texto": "a melhor técnica artística."
+    }
+   ],
+   "gabarito": "B",
+   "anulada": false,
+   "disciplina": "Conhecimentos Específicos",
+   "assunto": "Pregão eletrônico: fases, lances e critérios de julgamento",
+   "tipo": "multipla",
+   "id": "outra-banca-2021-camara-exemplo-analista-q2",
+   "prova_id": "outra-banca-2021-camara-exemplo-analista",
+   "banca": "Outra Banca",
+   "orgao": "Câmara Exemplo",
+   "cargo": "Analista",
+   "ano": 2021
+  },
+  {
+   "numero": 3,
+   "enunciado": "O processo pelo qual as plantas produzem glicose a partir de gás carbônico, água e energia luminosa é a",
+   "alternativas": [
+    {
+     "letra": "A",
+     "texto": "respiração celular."
+    },
+    {
+     "letra": "B",
+     "texto": "fermentação."
+    },
+    {
+     "letra": "C",
+     "texto": "fotossíntese."
+    },
+    {
+     "letra": "D",
+     "texto": "transpiração."
+    }
+   ],
+   "gabarito": "C",
+   "anulada": false,
+   "disciplina": "Ciências",
+   "assunto": "Metabolismo energético: fotossíntese e respiração celular",
+   "tipo": "multipla",
+   "id": "outra-banca-2021-camara-exemplo-analista-q3",
+   "prova_id": "outra-banca-2021-camara-exemplo-analista",
+   "banca": "Outra Banca",
+   "orgao": "Câmara Exemplo",
+   "cargo": "Analista",
+   "ano": 2021
+  },
+  {
+   "numero": 4,
+   "enunciado": "A unidade básica que forma todos os seres vivos é a",
+   "alternativas": [
+    {
+     "letra": "A",
+     "texto": "célula."
+    },
+    {
+     "letra": "B",
+     "texto": "molécula de água."
+    },
+    {
+     "letra": "C",
+     "texto": "proteína."
+    },
+    {
+     "letra": "D",
+     "texto": "membrana."
+    }
+   ],
+   "gabarito": "A",
+   "anulada": false,
+   "disciplina": "Ciências",
+   "assunto": "Citologia: célula, organelas e membrana plasmática",
+   "tipo": "multipla",
+   "id": "outra-banca-2021-camara-exemplo-analista-q4",
+   "prova_id": "outra-banca-2021-camara-exemplo-analista",
+   "banca": "Outra Banca",
+   "orgao": "Câmara Exemplo",
+   "cargo": "Analista",
+   "ano": 2021
+  }
+ ],
+ "editais": [
+  {
+   "id": "exemplo-analista",
+   "nome": "Edital de exemplo - Analista",
+   "banca": "Banca Exemplo",
+   "cargo": "Analista",
+   "data_prova": null,
+   "topicos": [
+    {
+     "id": "exemplo-analista-t1",
+     "disciplina": "Conhecimentos Específicos",
+     "topico": "Lei nº 14.133/2021: princípios e modalidades de licitação",
+     "ordem": 1,
+     "questoes_encontradas": 2,
+     "peso": 25.9,
+     "chance": "media"
+    },
+    {
+     "id": "exemplo-analista-t2",
+     "disciplina": "Conhecimentos Específicos",
+     "topico": "Pregão eletrônico: fases, lances e critérios de julgamento",
+     "ordem": 2,
+     "questoes_encontradas": 2,
+     "peso": 25.9,
+     "chance": "media"
+    },
+    {
+     "id": "exemplo-analista-t3",
+     "disciplina": "Conhecimentos Específicos",
+     "topico": "Contratação direta: dispensa e inexigibilidade de licitação",
+     "ordem": 3,
+     "questoes_encontradas": 1,
+     "peso": 22.5,
+     "chance": "media"
+    },
+    {
+     "id": "exemplo-analista-t4",
+     "disciplina": "Conhecimentos Específicos",
+     "topico": "Sistema de registro de preços e ata de registro de preços",
+     "ordem": 4,
+     "questoes_encontradas": 1,
+     "peso": 22.5,
+     "chance": "media"
+    },
+    {
+     "id": "exemplo-analista-t5",
+     "disciplina": "Conhecimentos Específicos",
+     "topico": "Contratos administrativos: garantias e matriz de riscos",
+     "ordem": 5,
+     "questoes_encontradas": 0,
+     "peso": 3.1,
+     "chance": "baixa"
+    },
+    {
+     "id": "exemplo-analista-t6",
+     "disciplina": "Ciências",
+     "topico": "Citologia: célula, organelas e membrana plasmática",
+     "ordem": 6,
+     "questoes_encontradas": 2,
+     "peso": 44.7,
+     "chance": "alta"
+    },
+    {
+     "id": "exemplo-analista-t7",
+     "disciplina": "Ciências",
+     "topico": "Metabolismo energético: fotossíntese e respiração celular",
+     "ordem": 7,
+     "questoes_encontradas": 1,
+     "peso": 11.2,
+     "chance": "baixa"
+    },
+    {
+     "id": "exemplo-analista-t8",
+     "disciplina": "Ciências",
+     "topico": "Tabela periódica: grupos, famílias e propriedades dos elementos",
+     "ordem": 8,
+     "questoes_encontradas": 1,
+     "peso": 38.8,
+     "chance": "alta"
+    },
+    {
+     "id": "exemplo-analista-t9",
+     "disciplina": "Ciências",
+     "topico": "Ecologia: cadeias alimentares e ciclos biogeoquímicos",
+     "ordem": 9,
+     "questoes_encontradas": 0,
+     "peso": 5.3,
+     "chance": "baixa"
+    }
+   ]
+  }
+ ]
+}

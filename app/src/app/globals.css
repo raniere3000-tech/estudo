@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tinta: #1d2433;
+  --color-papel: #f6f4ef;
+  --color-marca: #1f6f5c;
+  --color-marca-escura: #164f42;
+  --color-acerto: #1f7a3f;
+  --color-erro: #b3261e;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: ui-serif, Georgia, "Times New Roman", serif;
+}
+
+body {
+  background: var(--color-papel);
+  color: var(--color-tinta);
+}
+
+.enunciado {
+  white-space: pre-line;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+select,
+input[type="search"],
+input[type="number"] {
+  @apply w-full rounded-md border border-black/15 bg-white px-3 py-2 text-sm;
+}
+
+.botao {
+  @apply inline-flex items-center justify-center rounded-md bg-marca px-4 py-2 text-sm font-semibold text-white transition hover:bg-marca-escura disabled:cursor-not-allowed disabled:opacity-40;
+}
+
+.botao-claro {
+  @apply inline-flex items-center justify-center rounded-md border border-black/15 bg-white px-4 py-2 text-sm font-semibold transition hover:bg-black/5;
+}
+
+.cartao {
+  @apply rounded-xl border border-black/10 bg-white p-5 shadow-sm;
+}
