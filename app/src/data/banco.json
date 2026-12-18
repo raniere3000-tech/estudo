@@ -361,7 +361,7 @@
    "nome": "Edital de exemplo - Analista",
    "banca": "Banca Exemplo",
    "cargo": "Analista",
-   "data_prova": null,
+   "data_prova": "2027-02-14",
    "topicos": [
     {
      "id": "exemplo-analista-t1",
@@ -443,6 +443,26 @@
      "questoes_encontradas": 0,
      "peso": 5.3,
      "chance": "baixa"
+    }
+   ],
+   "distribuicao": {
+    "Conhecimentos Específicos": 4,
+    "Ciências": 3
+   },
+   "simulados": [
+    {
+     "id": "exemplo-analista-auto",
+     "nome": "Simulado do cargo — Analista",
+     "questoes": [
+      "banca-exemplo-2024-prefeitura-exemplo-analista-q1",
+      "banca-exemplo-2024-prefeitura-exemplo-analista-q3",
+      "banca-exemplo-2024-prefeitura-exemplo-analista-q4",
+      "banca-exemplo-2024-prefeitura-exemplo-analista-q2",
+      "banca-exemplo-2024-prefeitura-exemplo-analista-q6",
+      "banca-exemplo-2024-prefeitura-exemplo-analista-q5",
+      "outra-banca-2021-camara-exemplo-analista-q4"
+     ],
+     "automatico": true
     }
    ]
   }

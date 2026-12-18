@@ -130,3 +130,112 @@ def test_modo_auto_cai_para_regras_sem_chave(monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     qs = separar("1. Pergunta?\n(A) a\n(B) b", modo="auto")
     assert len(qs) == 1
+
+
+# ---------------------------------------------------------------- lote, simulado, distribuição
+
+from agente_bancas.armazem import Armazem
+from agente_bancas.cli import importar_edital, importar_prova, main
+from agente_bancas.edital import distribuicao_por_regras
+from agente_bancas.lote import importar_lote
+from agente_bancas.modelos import ler_distribuicao
+from agente_bancas.simulado import gerar_simulado
+
+
+def test_distribuicao_no_titulo_e_no_texto():
+    texto = "LÍNGUA PORTUGUESA (10 QUESTÕES):\nCrase. Vírgula.\n\nConhecimentos Específicos - 20 questões:\n1. Lei. 2. Pregão."
+    assert distribuicao_por_regras(texto) == {"Língua Portuguesa": 10, "Conhecimentos Específicos": 20}
+    assert ler_distribuicao("Português=10 | Matemática = 5; Lixo") == {"Português": 10, "Matemática": 5}
+
+
+def _edital_classificado():
+    topicos, provas = _cenario()
+    itens = [(p.questao_id(q), q) for p in provas for q in p.questoes]
+    for p in provas:
+        aplicar_gabarito(p.questoes, {q.numero: "A" for q in p.questoes})
+    ed = Edital("e", "Exemplo", banca="Banca Exemplo", cargo="Analista", topicos=topicos,
+                classificacoes=classificar_por_regras(itens, topicos),
+                distribuicao={"Conhecimentos Específicos": 3, "ciencias": 2})
+    cfg = ConfigRanking(ano_referencia=2026, banca_alvo="Banca Exemplo")
+    calcular_ranking(ed, provas, cfg)
+    return ed, provas, cfg
+
+
+def test_simulado_respeita_distribuicao_e_nao_repete():
+    ed, provas, cfg = _edital_classificado()
+    sim = gerar_simulado(ed, provas, cfg, semente=1)
+    disc = {}
+    info = {p.questao_id(q): q for p in provas for q in p.questoes}
+    for qid in sim["questoes"]:
+        d = next(t.disciplina for t in ed.topicos if t.id == ed.classificacoes[qid]["topico_id"])
+        disc[d] = disc.get(d, 0) + 1
+    assert disc == {"Conhecimentos Específicos": 3, "Ciências": 2}  # "ciencias" casou com "Ciências"
+    assert len(set(sim["questoes"])) == len(sim["questoes"])
+    assert all(info[q].gabarito for q in sim["questoes"])
+
+
+def test_simulado_avisa_quando_faltam_questoes():
+    ed, provas, cfg = _edital_classificado()
+    ed.distribuicao = {"Ciências": 50}
+    sim = gerar_simulado(ed, provas, cfg, semente=1)
+    assert sim["faltaram"]["Ciências"] == 50 - len(sim["questoes"])
+
+
+def test_simulado_prefere_banca_do_edital():
+    ed, provas, cfg = _edital_classificado()
+    ed.distribuicao = {"Conhecimentos Específicos": 1}
+    contagem = {"p24": 0, "p21": 0}
+    for s in range(300):
+        q = gerar_simulado(ed, provas, cfg, semente=s)["questoes"][0]
+        contagem[q.split("-")[0]] += 1
+    assert contagem["p24"] > contagem["p21"] * 2
+
+
+def test_lote_completo_com_processar(tmp_path, capsys):
+    import shutil
+    for f in EXEMPLOS.iterdir():
+        shutil.copy(f, tmp_path)
+    (tmp_path / "lote_exemplo.csv").write_text(
+        (EXEMPLOS / "lote_exemplo.csv").read_text() + "prova;nao_existe.pdf;;X;Y;Z;2020\nprova;a.pdf;;;;;\n",
+        encoding="utf-8",
+    )
+    dados = tmp_path / "dados"
+    saida = tmp_path / "banco.json"
+    main(["--dados", str(dados), "importar-lote", str(tmp_path / "lote_exemplo.csv"),
+          "--processar", "--exportar", str(saida)])
+    out = capsys.readouterr()
+    assert "2 provas e 1 editais importados, 2 com erro" in out.out
+    import json
+    banco = json.loads(saida.read_text())
+    ed = banco["editais"][0]
+    assert ed["distribuicao"] == {"Conhecimentos Específicos": 4, "Ciências": 3}
+    assert ed["data_prova"] == "2027-02-14"
+    assert len(ed["simulados"]) == 1 and len(ed["simulados"][0]["questoes"]) == 7
+    assert "classificacoes" not in ed
+
+    # Rodar de novo não duplica o simulado automático
+    main(["--dados", str(dados), "processar"])
+    assert len(Armazem(dados).edital("exemplo-analista").simulados) == 1
+
+
+def test_envio_supabase_monta_requisicoes(monkeypatch):
+    import httpx
+    from agente_bancas.supabase_sync import Supabase
+
+    chamadas = []
+
+    def responder(req: httpx.Request):
+        chamadas.append((req.method, req.url.path, req.url.params.get("on_conflict"), req.content))
+        return httpx.Response(201)
+
+    sb = Supabase(url="https://x.supabase.co", chave="k")
+    sb.cliente = httpx.Client(transport=httpx.MockTransport(responder))
+    ed, provas, cfg = _edital_classificado()
+    ed.simulados = [dict(gerar_simulado(ed, provas, cfg, semente=1), automatico=True)]
+    ed.simulados[0].pop("faltaram")
+    assert sb.enviar_prova(provas[0]) == 6
+    sb.enviar_edital(ed)
+    caminhos = [(m, c.split("/")[-1]) for m, c, *_ in chamadas]
+    assert caminhos == [("POST", "provas"), ("POST", "questoes"), ("POST", "editais"), ("POST", "edital_topicos"),
+                        ("POST", "questao_topico"), ("DELETE", "simulados"), ("POST", "simulados")]
+    assert b'"distribuicao"' in chamadas[2][3]

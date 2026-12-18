@@ -1,7 +1,7 @@
 import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import bancoLocal from "@/data/banco.json";
-import type { Edital, Filtros, OpcoesFiltro, Questao, Topico } from "./tipos";
+import type { Edital, Filtros, OpcoesFiltro, Questao, SimuladoEdital, Topico } from "./tipos";
 
 /**
  * Fonte de dados do app.
@@ -17,6 +17,10 @@ export const usandoSupabase = supabase !== null;
 
 type BancoLocal = { questoes: Questao[]; editais: Edital[] };
 const local = bancoLocal as unknown as BancoLocal;
+for (const e of local.editais) {
+  e.distribuicao ??= {};
+  e.simulados ??= [];
+}
 
 export const POR_PAGINA = 10;
 
@@ -118,7 +122,7 @@ export async function listarEditais(): Promise<Edital[]> {
   if (!supabase) return local.editais;
   const { data, error } = await supabase.from("editais").select("*").order("created_at", { ascending: false });
   if (error) throw new Error(error.message);
-  return ((data ?? []) as Edital[]).map((e) => ({ ...e, topicos: [] }));
+  return ((data ?? []) as Edital[]).map((e) => ({ ...e, distribuicao: e.distribuicao ?? {}, topicos: [], simulados: [] }));
 }
 
 export async function buscarEdital(id: string): Promise<Edital | null> {
@@ -132,7 +136,32 @@ export async function buscarEdital(id: string): Promise<Edital | null> {
     .eq("edital_id", id)
     .order("ordem");
   if (e2) throw new Error(e2.message);
-  return { ...(e as Edital), topicos: (topicos ?? []) as Topico[] };
+  const { data: simulados, error: e3 } = await supabase
+    .from("simulados")
+    .select("id, nome, questoes, automatico")
+    .eq("edital_id", id)
+    .order("created_at");
+  if (e3) throw new Error(e3.message);
+  return {
+    ...(e as Edital),
+    distribuicao: (e as Edital).distribuicao ?? {},
+    topicos: (topicos ?? []) as Topico[],
+    simulados: (simulados ?? []) as SimuladoEdital[],
+  };
+}
+
+/** Busca as questões pelos ids, na mesma ordem da lista. */
+export async function questoesPorIds(ids: string[]): Promise<Questao[]> {
+  let lista: Questao[];
+  if (!supabase) {
+    lista = local.questoes.filter((q) => ids.includes(q.id));
+  } else {
+    const { data, error } = await supabase.from("questoes_completas").select("*").in("id", ids);
+    if (error) throw new Error(error.message);
+    lista = (data ?? []) as Questao[];
+  }
+  const porId = new Map(lista.map((q) => [q.id, q]));
+  return ids.map((id) => porId.get(id)).filter((q): q is Questao => !!q);
 }
 
 export async function contarQuestoes(): Promise<number> {

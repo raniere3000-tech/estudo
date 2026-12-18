@@ -51,7 +51,8 @@ class Supabase:
     def enviar_edital(self, e: Edital) -> None:
         self.upsert(
             "editais",
-            [{"id": e.id, "nome": e.nome, "banca": e.banca, "cargo": e.cargo, "data_prova": e.data_prova}],
+            [{"id": e.id, "nome": e.nome, "banca": e.banca, "cargo": e.cargo, "data_prova": e.data_prova,
+              "distribuicao": e.distribuicao}],
         )
         self.upsert(
             "edital_topicos",
@@ -71,4 +72,15 @@ class Supabase:
                     for qid, c in e.classificacoes.items()
                 ],
                 conflito="questao_id,topico_id",
+            )
+        if e.simulados:
+            # O simulado automático é refeito a cada 'processar': apaga o antigo e grava o novo.
+            self.cliente.delete(f"{self.url}/rest/v1/simulados", params={"edital_id": f"eq.{e.id}", "automatico": "eq.true"})
+            self.upsert(
+                "simulados",
+                [
+                    {"id": s["id"], "edital_id": e.id, "nome": s["nome"], "questoes": s["questoes"],
+                     "automatico": bool(s.get("automatico"))}
+                    for s in e.simulados
+                ],
             )

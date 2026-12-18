@@ -28,7 +28,29 @@ export default async function PaginaEdital({ params }: { params: Promise<{ id: s
           ← Editais
         </Link>
         <h1 className="mt-1 font-serif text-2xl font-bold">{edital.nome}</h1>
-        <p className="text-sm text-black/60">{[edital.banca, edital.cargo].filter(Boolean).join(" · ")}</p>
+        <p className="text-sm text-black/60">
+          {[
+            edital.banca,
+            edital.cargo,
+            edital.data_prova && `prova em ${new Date(edital.data_prova + "T12:00").toLocaleDateString("pt-BR")}`,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
+        </p>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Link href={`/editais/${id}/plano`} className="cartao block hover:border-marca/40">
+          <p className="font-semibold text-marca">Plano de estudos</p>
+          <p className="text-sm text-black/65">Semana a semana até a prova, na ordem do que mais cai.</p>
+        </Link>
+        <Link href={`/editais/${id}/simulado`} className="cartao block hover:border-marca/40">
+          <p className="font-semibold text-marca">Simulado do cargo</p>
+          <p className="text-sm text-black/65">
+            {edital.simulados[0]
+              ? `${edital.simulados[0].questoes.length} questões no formato da prova.`
+              : "Ainda não gerado: rode o agente."}
+          </p>
+        </Link>
       </div>
       <p className="rounded-md bg-marca/10 px-3 py-2 text-sm text-marca-escura">
         Estimativa de incidência com base em provas anteriores. Não é previsão das questões: use para decidir a ordem de

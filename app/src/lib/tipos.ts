@@ -27,13 +27,23 @@ export type Topico = {
   chance: "alta" | "media" | "baixa" | null;
 };
 
+export type SimuladoEdital = {
+  id: string;
+  nome: string;
+  questoes: string[];
+  automatico?: boolean;
+};
+
 export type Edital = {
   id: string;
   nome: string;
   banca: string | null;
   cargo: string | null;
   data_prova: string | null;
+  /** disciplina -> nº de questões na prova */
+  distribuicao: Record<string, number>;
   topicos: Topico[];
+  simulados: SimuladoEdital[];
 };
 
 export type Filtros = {

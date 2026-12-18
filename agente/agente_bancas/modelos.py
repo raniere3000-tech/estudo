@@ -111,6 +111,10 @@ class Edital:
     topicos: list[Topico] = field(default_factory=list)
     # questao_id -> {"topico_id": ..., "confianca": ...}
     classificacoes: dict[str, dict] = field(default_factory=dict)
+    # disciplina -> número de questões na prova (quadro de provas do edital)
+    distribuicao: dict[str, int] = field(default_factory=dict)
+    # [{"id", "nome", "questoes": [questao_id, ...]}]
+    simulados: list[dict] = field(default_factory=list)
 
     def para_dict(self) -> dict:
         return asdict(self)
@@ -125,4 +129,17 @@ class Edital:
             data_prova=d.get("data_prova"),
             topicos=[Topico(**t) for t in d.get("topicos", [])],
             classificacoes=d.get("classificacoes", {}),
+            distribuicao={k: int(v) for k, v in d.get("distribuicao", {}).items()},
+            simulados=d.get("simulados", []),
         )
+
+
+def ler_distribuicao(texto: str | None) -> dict[str, int]:
+    """'Língua Portuguesa=10; Conhecimentos Específicos=20' -> {'Língua Portuguesa': 10, ...}"""
+    resultado: dict[str, int] = {}
+    for parte in re.split(r"[;|]", texto or ""):
+        if "=" in parte:
+            nome, n = parte.rsplit("=", 1)
+            if nome.strip() and n.strip().isdigit():
+                resultado[nome.strip()] = int(n.strip())
+    return resultado

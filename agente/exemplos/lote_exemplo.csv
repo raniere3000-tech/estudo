@@ -1,0 +1,4 @@
+tipo;arquivo;gabarito;banca;orgao;cargo;ano;fonte;id;nome;data_prova;distribuicao;modo
+edital;edital_exemplo.txt;;Banca Exemplo;;Analista;;;exemplo-analista;Edital de exemplo - Analista;2027-02-14;Conhecimentos Específicos=4 | Ciências=3;regras
+prova;prova_exemplo_2024.txt;gabarito_exemplo_2024.txt;Banca Exemplo;Prefeitura Exemplo;Analista;2024;;;;;;regras
+prova;prova_exemplo_2021.txt;gabarito_exemplo_2021.txt;Outra Banca;Câmara Exemplo;Analista;2021;;;;;;regras

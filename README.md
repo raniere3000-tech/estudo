@@ -18,6 +18,33 @@ PDF/texto do edital ─────┘                 └─► relatório do r
 
 ## 1. Agente
 
+### Jeito mais rápido: tudo de uma vez pela planilha
+
+Coloque os PDFs numa pasta e liste-os numa planilha CSV (pode ser feita no Excel ou no
+Google Planilhas e salva como CSV). Modelo: `agente/exemplos/lote_exemplo.csv`.
+
+| tipo | arquivo | gabarito | banca | orgao | cargo | ano | fonte | id | nome | data_prova | distribuicao | modo |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| edital | edital_italva.pdf | | IBAM | | Analista de Compras Públicas | | | italva-analista | Italva – Analista de Compras | 2027-02-14 | | ia |
+| prova | pref_x_2024.pdf | gab_x_2024.pdf | IBAM | Pref. X | Analista | 2024 | https://... | | | | | |
+| prova | camara_y_2023.pdf | gab_y_2023.pdf | FGV | Câmara Y | Analista | 2023 | https://... | | | | | |
+
+```bash
+agente importar-lote minha_pasta/lote.csv --processar --modo ia --exportar ../app/src/data/banco.json
+```
+
+Para **cada edital**, o `--processar`:
+1. liga as questões de todas as bancas aos tópicos do edital;
+2. calcula o ranking de assuntos (com mais peso para a banca do edital e provas recentes);
+3. monta o **simulado do cargo** seguindo o quadro de provas (nº de questões por disciplina).
+   O quadro vem do edital (modo `ia`), de títulos como "LÍNGUA PORTUGUESA (10 questões)" ou
+   da coluna `distribuicao` (`Português=10 | Conhecimentos Específicos=20`).
+
+Pode rodar de novo sempre que adicionar provas: o simulado automático é refeito, sem duplicar.
+O **plano de estudos** é montado no app, a partir do ranking e da data da prova.
+
+### Passo a passo (um arquivo por vez)
+
 ```bash
 cd agente
 pip install -e ".[dev]"          # use também [ocr] para PDFs escaneados
@@ -40,12 +67,15 @@ agente classificar --edital italva-analista --modo ia
 # 4) Calcular o ranking (gera dados/relatorios/<edital>.md)
 agente ranking --edital italva-analista
 
-# 5) Levar para o app
+# 5) Montar o simulado do cargo (ou faça 3+4+5 de uma vez com: agente processar)
+agente gerar-simulado --edital italva-analista
+
+# 6) Levar para o app
 agente exportar --saida ../app/src/data/banco.json   # modo demonstração, sem banco
 agente enviar                                        # ou para o Supabase (SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY)
 ```
 
-Testes: `cd agente && pytest` (12 testes; os exemplos em `agente/exemplos/` são fictícios).
+Testes: `cd agente && pytest` (18 testes; os exemplos em `agente/exemplos/` são fictícios).
 
 ### Como o peso é calculado
 
@@ -80,8 +110,18 @@ Para usar o banco real:
 Páginas: Questões (filtros + gabarito), Simulado (sorteio, tempo e nota), Editais (ranking
 de assuntos), Desempenho (acertos por disciplina e assunto, salvos no navegador).
 
+Em cada edital:
+- **Simulado do cargo**: as questões escolhidas pelo agente, com tempo de prova (3 min/questão) ou sem tempo.
+- **Plano de estudos**: você informa a data de início, a data da prova e as horas por semana, e o app
+  divide os tópicos em semanas, do que mais cai para o que menos cai, com revisões espaçadas
+  (1 e 3 semanas depois), uma reta final com o simulado e mais tempo para os assuntos em que você erra
+  muito. Cada item tem um atalho para as questões daquele assunto e uma caixa para marcar como feito.
+
+Testes do plano: `cd app && npm test`.
+
 ## Próximos passos
 
 - Login com Supabase Auth para salvar o desempenho na tabela `respostas` (já criada).
 - Comentários/resolução das questões gerados pela IA e revisados.
 - Filtros por edital ("só questões dos tópicos do meu edital").
+- Salvar o progresso do plano na conta (hoje fica no navegador).

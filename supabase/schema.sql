@@ -38,8 +38,11 @@ create table if not exists editais (
   banca        text,
   cargo        text,
   data_prova   date,
+  distribuicao jsonb not null default '{}',   -- {"Língua Portuguesa": 10, ...} (quadro de provas)
   created_at   timestamptz default now()
 );
+-- Para bancos criados antes desta coluna existir:
+alter table editais add column if not exists distribuicao jsonb not null default '{}';
 
 create table if not exists edital_topicos (
   id           text primary key,              -- "<edital_id>-t<ordem>"
@@ -62,6 +65,17 @@ create table if not exists questao_topico (
   primary key (questao_id, topico_id)
 );
 
+-- Simulados montados pelo agente para cada edital (questões na ordem da prova)
+create table if not exists simulados (
+  id           text primary key,
+  edital_id    text not null references editais(id) on delete cascade,
+  nome         text not null,
+  questoes     text[] not null default '{}',
+  automatico   boolean not null default true,
+  created_at   timestamptz default now()
+);
+create index if not exists simulados_edital_idx on simulados(edital_id);
+
 -- Respostas dos usuários (para quando o login for ligado)
 create table if not exists respostas (
   id           uuid primary key default gen_random_uuid(),
@@ -79,18 +93,28 @@ alter table questoes        enable row level security;
 alter table editais         enable row level security;
 alter table edital_topicos  enable row level security;
 alter table questao_topico  enable row level security;
+alter table simulados       enable row level security;
 alter table respostas       enable row level security;
 
+drop policy if exists "leitura publica" on provas;
 create policy "leitura publica" on provas         for select using (true);
+drop policy if exists "leitura publica" on questoes;
 create policy "leitura publica" on questoes       for select using (true);
+drop policy if exists "leitura publica" on editais;
 create policy "leitura publica" on editais        for select using (true);
+drop policy if exists "leitura publica" on edital_topicos;
 create policy "leitura publica" on edital_topicos for select using (true);
+drop policy if exists "leitura publica" on questao_topico;
 create policy "leitura publica" on questao_topico for select using (true);
+drop policy if exists "leitura publica" on simulados;
+create policy "leitura publica" on simulados      for select using (true);
 
-create policy "dono le"     on respostas for select using (auth.uid() = user_id);
-create policy "dono grava"  on respostas for insert with check (auth.uid() = user_id);
+drop policy if exists "dono le" on respostas;
+create policy "dono le" on respostas for select using (auth.uid() = user_id);
+drop policy if exists "dono grava" on respostas;
+create policy "dono grava" on respostas for insert with check (auth.uid() = user_id);
 
 -- Visão usada pelo app: questão + dados da prova
-create or replace view questoes_completas as
+create or replace view questoes_completas with (security_invoker = true) as
 select q.*, p.banca, p.orgao, p.cargo, p.ano
 from questoes q join provas p on p.id = q.prova_id;
